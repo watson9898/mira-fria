@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b1016">
+<title>Mira Fria</title>
+<link rel="icon" href="icons/icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="scope" hidden><canvas id="ret"></canvas><div id="calcDot" hidden></div></div>
+<div id="flash"></div>
+<div id="zone" hidden><span>ALVO</span><i></i></div>
+
+<div id="hud" hidden>
+  <div class="top">
+    <div class="panel mission"><b id="mName"></b><span id="mObj"></span></div>
+    <div class="panel right"><span id="timer">0:00</span><span id="ammo"></span></div>
+  </div>
+  <div class="info">
+    <div class="panel"><span class="lbl">Distância</span><b id="dist">—</b></div>
+    <div class="panel"><span class="lbl">Vento</span><b id="windTxt"></b><i id="windArrow">➜</i></div>
+    <div class="panel"><span class="lbl">Zoom</span><b id="zoomTxt">—</b></div>
+  </div>
+  <div class="dope panel" id="dope"></div>
+  <div class="breath"><i id="breathBar"></i></div>
+  <div class="hint" id="hint"></div>
+  <input id="zoom" type="range" min="0" max="1" step="0.001" value="0.3" hidden>
+  <div class="btns">
+    <button id="btnBreath" class="round">Fôlego</button>
+    <button id="btnScope" class="round">Luneta</button>
+    <button id="btnFire" class="round fire">Atirar</button>
+  </div>
+  <button id="btnPause" class="pause">II</button>
+</div>
+
+<div id="toast"></div>
+<div id="skip" hidden>Toque para pular</div>
+
+<div id="menu" class="screen" hidden>
+  <div class="wrap">
+    <header><h1>Mira <span>Fria</span></h1><p>Tiro de precisão na cidade <small id="ver" style="opacity:.5"></small></p><div class="coins">◆ <b id="coins">0</b></div></header>
+    <h2>Missões</h2>
+    <div id="missions" class="grid"></div>
+    <h2>Equipamento</h2>
+    <div id="shop" class="grid shop"></div>
+    <p class="help">PC: arraste para olhar • botão direito ou Q = luneta • roda = zoom • Shift = segurar o fôlego • clique ou Espaço = atirar</p>
+    <p class="help">Personagens e animações: Quaternius (CC0). Texturas e céu: Poly Haven (CC0). Motor: three.js (MIT).</p>
+  </div>
+</div>
+
+<div id="brief" class="screen dim" hidden>
+  <div class="box">
+    <small id="bNum"></small>
+    <h1 id="bName"></h1>
+    <p id="bText"></p>
+    <div class="facts" id="bFacts"></div>
+    <div class="row"><button id="bBack" class="ghost">Voltar</button><button id="bGo">Começar</button></div>
+  </div>
+</div>
+
+<div id="result" class="screen dim" hidden>
+  <div class="box">
+    <h1 id="rTitle"></h1>
+    <div class="stars" id="rStars"></div>
+    <p id="rText"></p>
+    <div class="row"><button id="rMenu" class="ghost">Menu</button><button id="rRetry" class="ghost">Repetir</button><button id="rNext">Próxima</button></div>
+  </div>
+</div>
+
+<div id="pauseBox" class="screen dim" hidden>
+  <div class="box"><h1>Pausa</h1><div class="row"><button id="pQuit" class="ghost">Sair da missão</button><button id="pBack">Continuar</button></div></div>
+</div>
+
+<div id="loading"><div class="spin"></div><p>Montando a cidade…</p></div>
+<script>if ('serviceWorker' in navigator && /\.workers\.dev$/.test(location.hostname)) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
